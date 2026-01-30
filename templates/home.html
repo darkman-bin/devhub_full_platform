@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}DevHub | منصة مطورين{% endblock %}
+{% block content %}
+<div class="row align-items-center g-4">
+  <div class="col-lg-7">
+    <h1 class="display-5 fw-bold">منصة مطورين عربية — نشر أكواد، شروحات، وأسئلة</h1>
+    <p class="lead text-secondary">
+      اكتب منشور Markdown، أضف كود مع تلوين تلقائي، انضم لمجتمعات، وتواصل مع مطورين برسائل خاصة.
+    </p>
+    <div class="d-flex gap-2">
+      <a class="btn btn-primary btn-lg" href="{% url 'register' %}">ابدأ الآن</a>
+      <a class="btn btn-outline-light btn-lg" href="{% url 'explore' %}">استكشف المحتوى</a>
+    </div>
+    <div class="mt-4">
+      <span class="badge text-bg-secondary">Markdown</span>
+      <span class="badge text-bg-secondary">Code Snippets</span>
+      <span class="badge text-bg-secondary">Communities</span>
+      <span class="badge text-bg-secondary">DM</span>
+      <span class="badge text-bg-secondary">Notifications</span>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card bg-dark border-secondary">
+      <div class="card-body">
+        <h5 class="card-title">مناسب للمبتدئين ✅</h5>
+        <ul class="text-secondary mb-0">
+          <li>وسوم + مستوى صعوبة للمنشور</li>
+          <li>شروحات قابلة للقراءة</li>
+          <li>مراسلة مباشرة لطلب المساعدة</li>
+          <li>مجتمعات لكل تخصص</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

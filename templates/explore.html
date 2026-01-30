@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load markdown_extras %}
+{% block title %}استكشاف{% endblock %}
+{% block content %}
+<h2 class="mb-3">استكشاف</h2>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-5">
+    <input class="form-control" name="q" value="{{ q }}" placeholder="بحث...">
+  </div>
+  <div class="col-md-3">
+    <select class="form-select" name="kind">
+      <option value="">كل الأنواع</option>
+      <option value="text" {% if kind == "text" %}selected{% endif %}>منشور</option>
+      <option value="code" {% if kind == "code" %}selected{% endif %}>Snippet</option>
+      <option value="tutorial" {% if kind == "tutorial" %}selected{% endif %}>شرح</option>
+      <option value="question" {% if kind == "question" %}selected{% endif %}>سؤال</option>
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select class="form-select" name="difficulty">
+      <option value="">كل المستويات</option>
+      <option value="beginner" {% if difficulty == "beginner" %}selected{% endif %}>مبتدئ</option>
+      <option value="intermediate" {% if difficulty == "intermediate" %}selected{% endif %}>متوسط</option>
+      <option value="advanced" {% if difficulty == "advanced" %}selected{% endif %}>متقدم</option>
+    </select>
+  </div>
+  <div class="col-md-1 d-grid">
+    <button class="btn btn-primary">فلتر</button>
+  </div>
+</form>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    {% for post in posts %}
+      <div class="card bg-dark border-secondary mb-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <a class="text-decoration-none text-light fw-bold" href="{% url 'profile' post.author.username %}">@{{ post.author.username }}</a>
+              <span class="text-secondary small">• {{ post.created_at|date:"Y-m-d H:i" }}</span>
+            </div>
+            <div class="d-flex gap-1">
+              <span class="badge text-bg-secondary">{{ post.get_kind_display }}</span>
+              <span class="badge text-bg-secondary">{{ post.get_difficulty_display }}</span>
+            </div>
+          </div>
+          <h5 class="mt-2"><a class="text-decoration-none text-light" href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h5>
+          <div class="text-secondary">{{ post.body|truncatechars:220|render_markdown }}</div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="text-secondary">لا نتائج.</div>
+    {% endfor %}
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card bg-dark border-secondary">
+      <div class="card-body">
+        <h5 class="mb-3">وسوم</h5>
+        <div class="d-flex flex-wrap gap-2">
+          {% for t in trending_tags %}
+            <a class="badge text-bg-dark border border-secondary text-decoration-none" href="{% url 'tag' t.slug %}">#{{ t.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: devhub-threads
+    env: python
+    plan: free
+    buildCommand: |
+      pip install -r requirements.txt
+      python manage.py collectstatic --noinput
+      python manage.py migrate --noinput --run-syncdb
+    startCommand: gunicorn threader.wsgi:application
+    envVars:
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: devhub-threads-db
+          property: connectionString
+
+databases:
+  - name: devhub-threads-db
+    plan: free

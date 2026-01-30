@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load markdown_extras %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<div class="card bg-dark border-secondary">
+  <div class="card-body">
+    <div class="d-flex justify-content-between">
+      <div>
+        <a class="text-decoration-none text-light fw-bold" href="{% url 'profile' post.author.username %}">@{{ post.author.username }}</a>
+        <span class="text-secondary small">• {{ post.created_at|date:"Y-m-d H:i" }}</span>
+        {% if post.community %}
+          <a class="badge text-bg-secondary text-decoration-none" href="{% url 'community_detail' post.community.slug %}">#{{ post.community.name }}</a>
+        {% endif %}
+      </div>
+      <div class="d-flex gap-2">
+        <span class="badge text-bg-secondary">{{ post.get_kind_display }}</span>
+        <span class="badge text-bg-secondary">{{ post.get_difficulty_display }}</span>
+      </div>
+    </div>
+
+    <h3 class="mt-2">{{ post.title }}</h3>
+
+    <div class="mt-3 markdown">
+      {{ post.body|render_markdown }}
+    </div>
+
+    {% if post.code %}
+      <hr class="border-secondary">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="mb-2">Snippet</h5>
+        <button class="btn btn-sm btn-outline-light js-copy" data-copy="#codeblock">نسخ</button>
+      </div>
+      <pre class="mt-2"><code id="codeblock" class="language-{{ post.code_language|default:'plaintext' }}">{{ post.code }}</code></pre>
+    {% endif %}
+
+    {% if post.image %}
+      <hr class="border-secondary">
+      <img class="img-fluid rounded" src="{{ post.image.url }}" alt="post image">
+    {% endif %}
+
+    <div class="mt-3 d-flex flex-wrap gap-2">
+      {% for t in post.tags.all %}
+        <a class="badge text-bg-dark border border-secondary text-decoration-none" href="{% url 'tag' t.slug %}">#{{ t.name }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="mt-3 d-flex align-items-center gap-2">
+      {% if request.user.is_authenticated %}
+        <button class="btn btn-sm btn-outline-light js-like" data-url="{% url 'toggle_like' post.pk %}">
+          {% if liked %}❤️{% else %}🤍{% endif %}
+          <span class="js-like-count">{{ like_count }}</span>
+        </button>
+        <button class="btn btn-sm btn-outline-light js-bookmark" data-url="{% url 'toggle_bookmark' post.pk %}">
+          {% if bookmarked %}🔖{% else %}📑{% endif %}
+        </button>
+      {% endif %}
+
+      {% if request.user == post.author %}
+        <a class="btn btn-sm btn-outline-warning" href="{% url 'post_edit' post.pk %}">تعديل</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'post_delete' post.pk %}">حذف</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <h4 class="mb-3">التعليقات</h4>
+
+  {% for c in comments %}
+    <div class="card bg-dark border-secondary mb-2">
+      <div class="card-body py-2">
+        <a class="text-decoration-none text-light fw-bold" href="{% url 'profile' c.author.username %}">@{{ c.author.username }}</a>
+        <span class="text-secondary small">• {{ c.created_at|date:"Y-m-d H:i" }}</span>
+        <div class="mt-2">{{ c.body|render_markdown }}</div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="text-secondary">لا توجد تعليقات بعد.</div>
+  {% endfor %}
+
+  <div class="card bg-dark border-secondary mt-3">
+    <div class="card-body">
+      {% if request.user.is_authenticated %}
+        <form method="post">{% csrf_token %}
+          {{ form.body }}
+          <button class="btn btn-primary mt-2">إضافة تعليق</button>
+        </form>
+      {% else %}
+        <a class="btn btn-outline-light" href="{% url 'login' %}?next={{ request.path }}">سجّل دخول للتعليق</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

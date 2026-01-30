@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}تعديل{% endblock %}
+{% block content %}
+<h2 class="mb-3">تعديل المنشور</h2>
+<div class="card bg-dark border-secondary">
+  <div class="card-body">
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      {{ form.non_field_errors }}
+      {{ form.as_p }}
+      <button class="btn btn-primary">حفظ</button>
+      <a class="btn btn-outline-light" href="{% url 'post_detail' post.pk %}">رجوع</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

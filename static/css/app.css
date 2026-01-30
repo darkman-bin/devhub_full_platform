@@ -1,0 +1,11 @@
+:root {
+  --dev-bg: #0b0f14;
+}
+.bg-dev { background: var(--dev-bg); }
+.markdown pre, pre {
+  direction: ltr;
+}
+.chat-box {
+  max-height: 420px;
+  overflow: auto;
+}

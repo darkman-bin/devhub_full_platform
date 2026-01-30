@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load markdown_extras %}
+{% block title %}#{{ tag.name }}{% endblock %}
+{% block content %}
+<h2 class="mb-3">#{{ tag.name }}</h2>
+{% for post in posts %}
+  <div class="card bg-dark border-secondary mb-3">
+    <div class="card-body">
+      <a class="text-decoration-none text-light fw-bold" href="{% url 'profile' post.author.username %}">@{{ post.author.username }}</a>
+      <span class="text-secondary small">• {{ post.created_at|date:"Y-m-d H:i" }}</span>
+      <h5 class="mt-2"><a class="text-decoration-none text-light" href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h5>
+      <div class="text-secondary">{{ post.body|truncatechars:240|render_markdown }}</div>
+    </div>
+  </div>
+{% empty %}
+  <div class="text-secondary">لا منشورات بعد لهذا الوسم.</div>
+{% endfor %}
+{% endblock %}

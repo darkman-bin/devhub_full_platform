@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}حذف{% endblock %}
+{% block content %}
+<div class="card bg-dark border-danger">
+  <div class="card-body">
+    <h3>تأكيد الحذف</h3>
+    <p class="text-secondary">هل تريد حذف: <b>{{ post.title }}</b> ؟</p>
+    <form method="post">{% csrf_token %}
+      <button class="btn btn-danger">نعم احذف</button>
+      <a class="btn btn-outline-light" href="{% url 'post_detail' post.pk %}">إلغاء</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

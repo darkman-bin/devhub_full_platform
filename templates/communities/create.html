@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}إنشاء مجتمع{% endblock %}
+{% block content %}
+<h2 class="mb-3">إنشاء مجتمع</h2>
+<div class="card bg-dark border-secondary">
+  <div class="card-body">
+    <form method="post">{% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary">إنشاء</button>
+      <a class="btn btn-outline-light" href="{% url 'communities' %}">رجوع</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

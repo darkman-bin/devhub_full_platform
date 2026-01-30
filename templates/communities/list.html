@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}المجتمعات{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">المجتمعات</h2>
+  {% if request.user.is_authenticated %}
+    <a class="btn btn-sm btn-primary" href="{% url 'community_create' %}">+ مجتمع جديد</a>
+  {% endif %}
+</div>
+
+<div class="row g-3">
+  {% for c in communities %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card bg-dark border-secondary h-100">
+        <div class="card-body">
+          <h5 class="mb-2"><a class="text-decoration-none text-light" href="{% url 'community_detail' c.slug %}">{{ c.name }}</a></h5>
+          <p class="text-secondary">{{ c.description|truncatechars:120 }}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            {% if c.is_private %}<span class="badge text-bg-warning text-dark">خاص</span>{% else %}<span class="badge text-bg-success">عام</span>{% endif %}
+            {% if memberships.c.id %}{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="text-secondary">لا توجد مجتمعات بعد.</div>
+  {% endfor %}
+</div>
+{% endblock %}

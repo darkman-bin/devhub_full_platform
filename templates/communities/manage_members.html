@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}إدارة أعضاء{% endblock %}
+{% block content %}
+<h2 class="mb-3">إدارة أعضاء: {{ community.name }}</h2>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card bg-dark border-secondary">
+      <div class="card-body">
+        <h5>طلبات الانضمام</h5>
+        {% for m in pending %}
+          <div class="d-flex justify-content-between align-items-center border-bottom border-secondary py-2">
+            <div>@{{ m.user.username }}</div>
+            <form method="post">{% csrf_token %}
+              <input type="hidden" name="member_id" value="{{ m.id }}">
+              <button name="action" value="approve" class="btn btn-sm btn-success">قبول</button>
+              <button name="action" value="remove" class="btn btn-sm btn-outline-danger">رفض</button>
+            </form>
+          </div>
+        {% empty %}
+          <div class="text-secondary">لا يوجد طلبات.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card bg-dark border-secondary">
+      <div class="card-body">
+        <h5>الأعضاء</h5>
+        {% for m in approved %}
+          <div class="d-flex justify-content-between align-items-center border-bottom border-secondary py-2">
+            <div>@{{ m.user.username }} <span class="badge text-bg-secondary">{{ m.role }}</span></div>
+            <form method="post">{% csrf_token %}
+              <input type="hidden" name="member_id" value="{{ m.id }}">
+              <button name="action" value="remove" class="btn btn-sm btn-outline-danger">إزالة</button>
+            </form>
+          </div>
+        {% empty %}
+          <div class="text-secondary">لا يوجد أعضاء.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
